@@ -1,1 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicol Hurtado | Desarrollo de Videojuegos & XR</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: #0d1117;
+      color: #e6edf3;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      border-bottom: 1px solid #30363d;
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    h1 { font-size: 2.4rem; color: #58a6ff; margin-bottom: 0.4rem; }
+    .subtitle { font-size: 1.15rem; color: #8b949e; margin-bottom: 1.2rem; }
+    .links a {
+      display: inline-block;
+      margin-right: 0.8rem;
+      margin-bottom: 0.5rem;
+      padding: 0.45rem 1rem;
+      background: #21262d;
+      color: #e6edf3;
+      text-decoration: none;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .links a:hover { background: #30363d; border-color: #58a6ff; }
+    h2 { font-size: 1.6rem; margin-bottom: 1.5rem; color: #f0f6fc; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { color: #58a6ff; margin-bottom: 0.5rem; }
+    .tags { margin: 0.8rem 0; }
+    .tag {
+      display: inline-block;
+      background: #1f6feb26;
+      color: #58a6ff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      margin-right: 0.3rem;
+      margin-bottom: 0.3rem;
+    }
+    .card p { font-size: 0.92rem; color: #c9d1d9; margin-bottom: 1rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.45rem 0.9rem;
+      background: #238636;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .btn-sec { background: #21262d; border: 1px solid #30363d; color: #c9d1d9; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #30363d;
+      text-align: center;
+      color: #8b949e;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Nicol Hurtado</h1>
+      <p class="subtitle">Desarrolladora de Videojuegos, VR/AR y Experiencias 3D en Unity</p>
+      <div class="links">
+        <a href="mailto:tu-correo@ejemplo.com">Correo</a>
+        <a href="https://linkedin.com/in/tu-usuario" target="_blank">LinkedIn</a>
+        <a href="https://github.com/nicoldorelyhurtadocortes-afk" target="_blank">GitHub</a>
+        <a href="https://tu-usuario.itch.io" target="_blank">Itch.io</a>
+      </div>
+    </header>
 
+    <section>
+      <h2>Proyectos Destacados</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div>
+            <h3>Nombre del Proyecto 1 (Ej: Limpieza Ambiental 3D)</h3>
+            <div class="tags">
+              <span class="tag">Unity</span>
+              <span class="tag">C#</span>
+              <span class="tag">Maya / Substance</span>
+            </div>
+            <p>Breve descripción: qué hace el juego, cuál fue tu rol exacto (inventario, hotbar, audio espacial, modelado) y qué reto técnico resolviste.</p>
+          </div>
+          <div>
+            <a class="btn" href="#" target="_blank">Ver Video / Demo</a>
+            <a class="btn btn-sec" href="#" target="_blank">Código</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Nombre del Proyecto 2 (Ej: Gemelo Digital VR)</h3>
+            <div class="tags">
+              <span class="tag">Unity VR</span>
+              <span class="tag">Auto Hand</span>
+              <span class="tag">3D</span>
+            </div>
+            <p>Experiencia de realidad virtual interactiva con físicas de agarre, objetos destructibles e interfaz diegética integrada en el entorno.</p>
+          </div>
+          <div>
+            <a class="btn" href="#" target="_blank">Ver Video / Demo</a>
+            <a class="btn btn-sec" href="#" target="_blank">Código</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Nombre del Proyecto 3 (Ej: Combate de Tanques Multijugador)</h3>
+            <div class="tags">
+              <span class="tag">Unity</span>
+              <span class="tag">Photon PUN</span>
+              <span class="tag">IA</span>
+            </div>
+            <p>Juego 3D multijugador en red con sincronización de partidas, cañones con IA predictiva, sistema de respawn y marcador en tiempo real.</p>
+          </div>
+          <div>
+            <a class="btn" href="#" target="_blank">Ver Video / Demo</a>
+            <a class="btn btn-sec" href="#" target="_blank">Código</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Nicol Hurtado · Bogotá, Colombia</p>
+    </footer>
+  </div>
+</body>
+</html>
