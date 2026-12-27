@@ -1,765 +1,1436 @@
 <!DOCTYPE html>
+
 <html lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio 2026 | Desarrollo de Videojuegos & Multimedia</title>
-    <!-- Fuentes de Google para un estilo editorial moderno tipo Behance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        /* ==========================================
-           VARIABLES GLOBALES Y PALETA PASTEL
-           ========================================== */
-        :root {
-            --bg-main: #FAFAFA;
-            --text-dark: #18181B;
-            --text-muted: #52525B;
-            --card-bg: #FFFFFF;
-            --radius: 20px;
-
-            /* Colores pastel por cada ámbito */
-            --pastel-videojuegos: #F3EEFF;
-            --accent-videojuegos: #7C5CFC;
-
-            --pastel-arvr: #EAF9FA;
-            --accent-arvr: #00A8B5;
-
-            --pastel-modelado: #FFF3EC;
-            --accent-modelado: #F08048;
-
-            --pastel-animacion: #FFF0F5;
-            --accent-animacion: #E26A99;
-
-            --pastel-audio: #EDFBF0;
-            --accent-audio: #38A169;
-
-            --pastel-diseno: #FFFBE6;
-            --accent-diseno: #D69E2E;
-
-            --pastel-web: #EDF5FF;
-            --accent-web: #3182CE;
-
-            --pastel-java: #FFF1EE;
-            --accent-java: #E5533D;
-
-            --pastel-cortos: #F4F3F1;
-            --accent-cortos: #6B655D;
-        }
-
-        /* ==========================================
-           RESET Y ESTILOS BASE
-           ========================================== */
-- {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        h1, h2, h3, .logo {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-
-        /* ==========================================
-           SECCIÓN: NAVBAR
-           ========================================== */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.2rem 5%;
-            background: rgba(250, 250, 250, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .logo span {
-            color: var(--accent-videojuegos);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-dark);
-        }
-
-        .btn-contacto {
-            background: var(--text-dark);
-            color: #FFF !important;
-            padding: 0.55rem 1.2rem;
-            border-radius: 99px;
-        }
-
-        /* ==========================================
-           SECCIÓN: HERO
-           ========================================== */
-        .hero {
-            max-width: 900px;
-            margin: 5rem auto 3rem;
-            padding: 0 5%;
-            text-align: center;
-        }
-
-        .badge {
-            display: inline-block;
-            background: var(--pastel-videojuegos);
-            color: var(--accent-videojuegos);
-            padding: 0.4rem 1rem;
-            border-radius: 99px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.3rem, 5vw, 4rem);
-            line-height: 1.1;
-            letter-spacing: -1.5px;
-            margin-bottom: 1.2rem;
-        }
-
-        .hero h1 span {
-            color: var(--accent-videojuegos);
-        }
-
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto 2rem;
-        }
-
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary, .btn-secondary {
-            text-decoration: none;
-            padding: 0.85rem 1.8rem;
-            border-radius: 99px;
-            font-weight: 600;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .btn-primary {
-            background: var(--text-dark);
-            color: #FFF;
-        }
-
-        .btn-secondary {
-            background: #FFF;
-            color: var(--text-dark);
-            border: 1px solid #E4E4E7;
-        }
-
-        .btn-primary:hover, .btn-secondary:hover {
-            transform: translateY(-2px);
-        }
-
-        /* ==========================================
-           SECCIÓN: BARRA DE FILTROS
-           ========================================== */
-        .filter-bar {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            max-width: 1100px;
-            margin: 0 auto 3rem;
-            padding: 0 5%;
-        }
-
-        .filter-btn {
-            border: 1px solid #E4E4E7;
-            background: #FFF;
-            padding: 0.5rem 1.1rem;
-            border-radius: 99px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            transition: all 0.2s;
-        }
-
-        .filter-btn:hover, .filter-btn.active {
-            background: var(--text-dark);
-            color: #FFF;
-            border-color: var(--text-dark);
-        }
-
-        /* ==========================================
-           SECCIÓN: CONTENEDOR DE CATEGORÍAS Y TARJETAS
-           ========================================== */
-        .portfolio-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 5% 5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 2.5rem;
-        }
-
-        .category-section {
-            padding: 2.5rem;
-            border-radius: 28px;
-            transition: opacity 0.3s ease;
-        }
-
-        .section-header {
-            margin-bottom: 2rem;
-        }
-
-        .section-tag {
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: inline-block;
-            margin-bottom: 0.4rem;
-        }
-
-        .section-header h2 {
-            font-size: 2rem;
-            letter-spacing: -0.5px;
-            margin-bottom: 0.3rem;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-        }
-
-        /* Aplicación de colores pastel por sección */
-        .theme-videojuegos { background: var(--pastel-videojuegos); }
-        .theme-videojuegos .section-tag { color: var(--accent-videojuegos); }
-
-        .theme-arvr { background: var(--pastel-arvr); }
-        .theme-arvr .section-tag { color: var(--accent-arvr); }
-
-        .theme-modelado { background: var(--pastel-modelado); }
-        .theme-modelado .section-tag { color: var(--accent-modelado); }
-
-        .theme-animacion { background: var(--pastel-animacion); }
-        .theme-animacion .section-tag { color: var(--accent-animacion); }
-
-        .theme-audio { background: var(--pastel-audio); }
-        .theme-audio .section-tag { color: var(--accent-audio); }
-
-        .theme-diseno { background: var(--pastel-diseno); }
-        .theme-diseno .section-tag { color: var(--accent-diseno); }
-
-        .theme-web { background: var(--pastel-web); }
-        .theme-web .section-tag { color: var(--accent-web); }
-
-        .theme-java { background: var(--pastel-java); }
-        .theme-java .section-tag { color: var(--accent-java); }
-
-        .theme-unreal { background: var(--pastel-unreal); }
-        .theme-unreal .section-tag { color: var(--accent-unreal); } }
-
-        /* Grid estilo editorial / Behance */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.07);
-        }
-
-        .card-img {
-            height: 220px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 500;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .card-img .placeholder-icon {
-            font-size: 2.2rem;
-            opacity: 0.85;
-        }
-
-        .card-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .card-info {
-            padding: 1.5rem;
-        }
-
-        .card-info h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .card-info p {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-bottom: 1.2rem;
-        }
-
-        .card-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .card-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .card-links a:hover {
-            text-decoration: underline;
-        }
-
-        /* ==========================================
-           SECCIÓN: FOOTER / CONTACTO
-           ========================================== */
-        .footer {
-            text-align: center;
-            padding: 4rem 5%;
-            background: #18181B;
-            color: #FFF;
-        }
-
-        .footer h2 {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer p {
-            color: #A1A1AA;
-            margin-bottom: 1.8rem;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .social-links a {
-            color: #FFF;
-            text-decoration: none;
-            border: 1px solid #3F3F46;
-            padding: 0.6rem 1.4rem;
-            border-radius: 99px;
-            transition: background 0.2s;
-        }
-
-        .social-links a:hover {
-            background: #27272A;
-        }
-
-        .copyright {
-            font-size: 0.85rem;
-            margin-bottom: 0 !important;
-        }
-
-        /* Responsive móvil */
-        @media (max-width: 768px) {
-            .nav-links a:not(.btn-contacto) {
-                display: none;
-            }
-            .category-section {
-                padding: 1.5rem;
-            }
-        }
-    </style>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portafolio 2026 | Desarrollo de Videojuegos & Multimedia</title>
+
+<!-- Fuentes de Google para un estilo editorial moderno tipo Behance -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================================
+
+VARIABLES GLOBALES Y PALETA PASTEL
+
+========================================== */
+
+:root {
+
+--bg-main: #FAFAFA;
+
+--text-dark: #18181B;
+
+--text-muted: #52525B;
+
+--card-bg: #FFFFFF;
+
+--radius: 20px;
+
+
+
+/* Colores pastel por cada ámbito */
+
+--pastel-videojuegos: #F3EEFF;
+
+--accent-videojuegos: #7C5CFC;
+
+
+
+--pastel-arvr: #EAF9FA;
+
+--accent-arvr: #00A8B5;
+
+
+
+--pastel-modelado: #FFF3EC;
+
+--accent-modelado: #F08048;
+
+
+
+--pastel-animacion: #FFF0F5;
+
+--accent-animacion: #E26A99;
+
+
+
+--pastel-audio: #EDFBF0;
+
+--accent-audio: #38A169;
+
+
+
+--pastel-diseno: #FFFBE6;
+
+--accent-diseno: #D69E2E;
+
+
+
+--pastel-web: #EDF5FF;
+
+--accent-web: #3182CE;
+
+
+
+--pastel-java: #FFF1EE;
+
+--accent-java: #E5533D;
+
+
+
+--pastel-cortos: #F4F3F1;
+
+--accent-cortos: #6B655D;
+
+}
+
+
+
+/* ==========================================
+
+RESET Y ESTILOS BASE
+
+========================================== */
+
+{
+margin: 0;
+
+padding: 0;
+
+box-sizing: border-box;
+
+}
+
+
+
+html {
+
+scroll-behavior: smooth;
+
+}
+
+
+
+body {
+
+font-family: 'Inter', sans-serif;
+
+background-color: var(--bg-main);
+
+color: var(--text-dark);
+
+line-height: 1.6;
+
+}
+
+
+
+h1, h2, h3, .logo {
+
+font-family: 'Space Grotesk', sans-serif;
+
+}
+
+
+
+/* ==========================================
+
+SECCIÓN: NAVBAR
+
+========================================== */
+
+.navbar {
+
+position: sticky;
+
+top: 0;
+
+z-index: 100;
+
+display: flex;
+
+justify-content: space-between;
+
+align-items: center;
+
+padding: 1.2rem 5%;
+
+background: rgba(250, 250, 250, 0.85);
+
+backdrop-filter: blur(12px);
+
+border-bottom: 1px solid rgba(0,0,0,0.05);
+
+}
+
+
+
+.logo {
+
+font-size: 1.4rem;
+
+font-weight: 700;
+
+letter-spacing: -0.5px;
+
+}
+
+
+
+.logo span {
+
+color: var(--accent-videojuegos);
+
+}
+
+
+
+.nav-links {
+
+display: flex;
+
+align-items: center;
+
+gap: 1.5rem;
+
+}
+
+
+
+.nav-links a {
+
+text-decoration: none;
+
+color: var(--text-muted);
+
+font-size: 0.95rem;
+
+font-weight: 500;
+
+transition: color 0.2s;
+
+}
+
+
+
+.nav-links a:hover {
+
+color: var(--text-dark);
+
+}
+
+
+
+.btn-contacto {
+
+background: var(--text-dark);
+
+color: #FFF !important;
+
+padding: 0.55rem 1.2rem;
+
+border-radius: 99px;
+
+}
+
+
+
+/* ==========================================
+
+SECCIÓN: HERO
+
+========================================== */
+
+.hero {
+
+max-width: 900px;
+
+margin: 5rem auto 3rem;
+
+padding: 0 5%;
+
+text-align: center;
+
+}
+
+
+
+.badge {
+
+display: inline-block;
+
+background: var(--pastel-videojuegos);
+
+color: var(--accent-videojuegos);
+
+padding: 0.4rem 1rem;
+
+border-radius: 99px;
+
+font-size: 0.85rem;
+
+font-weight: 600;
+
+margin-bottom: 1.5rem;
+
+}
+
+
+
+.hero h1 {
+
+font-size: clamp(2.3rem, 5vw, 4rem);
+
+line-height: 1.1;
+
+letter-spacing: -1.5px;
+
+margin-bottom: 1.2rem;
+
+}
+
+
+
+.hero h1 span {
+
+color: var(--accent-videojuegos);
+
+}
+
+
+
+.hero p {
+
+font-size: 1.15rem;
+
+color: var(--text-muted);
+
+max-width: 650px;
+
+margin: 0 auto 2rem;
+
+}
+
+
+
+.hero-buttons {
+
+display: flex;
+
+justify-content: center;
+
+gap: 1rem;
+
+flex-wrap: wrap;
+
+}
+
+
+
+.btn-primary, .btn-secondary {
+
+text-decoration: none;
+
+padding: 0.85rem 1.8rem;
+
+border-radius: 99px;
+
+font-weight: 600;
+
+transition: transform 0.2s, box-shadow 0.2s;
+
+}
+
+
+
+.btn-primary {
+
+background: var(--text-dark);
+
+color: #FFF;
+
+}
+
+
+
+.btn-secondary {
+
+background: #FFF;
+
+color: var(--text-dark);
+
+border: 1px solid #E4E4E7;
+
+}
+
+
+
+.btn-primary:hover, .btn-secondary:hover {
+
+transform: translateY(-2px);
+
+}
+
+
+
+/* ==========================================
+
+SECCIÓN: BARRA DE FILTROS
+
+========================================== */
+
+.filter-bar {
+
+display: flex;
+
+justify-content: center;
+
+flex-wrap: wrap;
+
+gap: 0.6rem;
+
+max-width: 1100px;
+
+margin: 0 auto 3rem;
+
+padding: 0 5%;
+
+}
+
+
+
+.filter-btn {
+
+border: 1px solid #E4E4E7;
+
+background: #FFF;
+
+padding: 0.5rem 1.1rem;
+
+border-radius: 99px;
+
+cursor: pointer;
+
+font-size: 0.9rem;
+
+font-weight: 500;
+
+color: var(--text-muted);
+
+transition: all 0.2s;
+
+}
+
+
+
+.filter-btn:hover, .filter-btn.active {
+
+background: var(--text-dark);
+
+color: #FFF;
+
+border-color: var(--text-dark);
+
+}
+
+
+
+/* ==========================================
+
+SECCIÓN: CONTENEDOR DE CATEGORÍAS Y TARJETAS
+
+========================================== */
+
+.portfolio-container {
+
+max-width: 1200px;
+
+margin: 0 auto;
+
+padding: 0 5% 5rem;
+
+display: flex;
+
+flex-direction: column;
+
+gap: 2.5rem;
+
+}
+
+
+
+.category-section {
+
+padding: 2.5rem;
+
+border-radius: 28px;
+
+transition: opacity 0.3s ease;
+
+}
+
+
+
+.section-header {
+
+margin-bottom: 2rem;
+
+}
+
+
+
+.section-tag {
+
+font-size: 0.85rem;
+
+font-weight: 700;
+
+text-transform: uppercase;
+
+letter-spacing: 1px;
+
+display: inline-block;
+
+margin-bottom: 0.4rem;
+
+}
+
+
+
+.section-header h2 {
+
+font-size: 2rem;
+
+letter-spacing: -0.5px;
+
+margin-bottom: 0.3rem;
+
+}
+
+
+
+.section-header p {
+
+color: var(--text-muted);
+
+}
+
+
+
+/* Aplicación de colores pastel por sección */
+
+.theme-videojuegos { background: var(--pastel-videojuegos); }
+
+.theme-videojuegos .section-tag { color: var(--accent-videojuegos); }
+
+
+
+.theme-arvr { background: var(--pastel-arvr); }
+
+.theme-arvr .section-tag { color: var(--accent-arvr); }
+
+
+
+.theme-modelado { background: var(--pastel-modelado); }
+
+.theme-modelado .section-tag { color: var(--accent-modelado); }
+
+
+
+.theme-animacion { background: var(--pastel-animacion); }
+
+.theme-animacion .section-tag { color: var(--accent-animacion); }
+
+
+
+.theme-audio { background: var(--pastel-audio); }
+
+.theme-audio .section-tag { color: var(--accent-audio); }
+
+
+
+.theme-diseno { background: var(--pastel-diseno); }
+
+.theme-diseno .section-tag { color: var(--accent-diseno); }
+
+
+
+.theme-web { background: var(--pastel-web); }
+
+.theme-web .section-tag { color: var(--accent-web); }
+
+
+
+.theme-java { background: var(--pastel-java); }
+
+.theme-java .section-tag { color: var(--accent-java); }
+
+
+
+.theme-cortos { background: var(--pastel-cortos); }
+
+.theme-cortos .section-tag { color: var(--accent-cortos); }
+
+
+
+/* Grid estilo editorial / Behance */
+
+.projects-grid {
+
+display: grid;
+
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+gap: 1.5rem;
+
+}
+
+
+
+.card {
+
+background: var(--card-bg);
+
+border-radius: var(--radius);
+
+overflow: hidden;
+
+box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+
+transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+}
+
+
+
+.card:hover {
+
+transform: translateY(-6px);
+
+box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+
+}
+
+
+
+.card-img {
+
+height: 220px;
+
+display: flex;
+
+flex-direction: column;
+
+align-items: center;
+
+justify-content: center;
+
+gap: 0.6rem;
+
+color: var(--text-muted);
+
+font-size: 0.9rem;
+
+font-weight: 500;
+
+overflow: hidden;
+
+position: relative;
+
+}
+
+
+
+.card-img .placeholder-icon {
+
+font-size: 2.2rem;
+
+opacity: 0.85;
+
+}
+
+
+
+.card-img img {
+
+width: 100%;
+
+height: 100%;
+
+object-fit: cover;
+
+}
+
+
+
+.card-info {
+
+padding: 1.5rem;
+
+}
+
+
+
+.card-info h3 {
+
+font-size: 1.25rem;
+
+margin-bottom: 0.5rem;
+
+}
+
+
+
+.card-info p {
+
+font-size: 0.95rem;
+
+color: var(--text-muted);
+
+margin-bottom: 1.2rem;
+
+}
+
+
+
+.card-links {
+
+display: flex;
+
+gap: 1rem;
+
+}
+
+
+
+.card-links a {
+
+text-decoration: none;
+
+color: var(--text-dark);
+
+font-weight: 600;
+
+font-size: 0.9rem;
+
+}
+
+
+
+.card-links a:hover {
+
+text-decoration: underline;
+
+}
+
+
+
+/* ==========================================
+
+SECCIÓN: FOOTER / CONTACTO
+
+========================================== */
+
+.footer {
+
+text-align: center;
+
+padding: 4rem 5%;
+
+background: #18181B;
+
+color: #FFF;
+
+}
+
+
+
+.footer h2 {
+
+font-size: 2rem;
+
+margin-bottom: 0.5rem;
+
+}
+
+
+
+.footer p {
+
+color: #A1A1AA;
+
+margin-bottom: 1.8rem;
+
+}
+
+
+
+.social-links {
+
+display: flex;
+
+justify-content: center;
+
+gap: 1.5rem;
+
+margin-bottom: 2rem;
+
+flex-wrap: wrap;
+
+}
+
+
+
+.social-links a {
+
+color: #FFF;
+
+text-decoration: none;
+
+border: 1px solid #3F3F46;
+
+padding: 0.6rem 1.4rem;
+
+border-radius: 99px;
+
+transition: background 0.2s;
+
+}
+
+
+
+.social-links a:hover {
+
+background: #27272A;
+
+}
+
+
+
+.copyright {
+
+font-size: 0.85rem;
+
+margin-bottom: 0 !important;
+
+}
+
+
+
+/* Responsive móvil */
+
+@media (max-width: 768px) {
+
+.nav-links a:not(.btn-contacto) {
+
+display: none;
+
+}
+
+.category-section {
+
+padding: 1.5rem;
+
+}
+
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <!-- ==========================================
-         SECCIÓN: BARRA DE NAVEGACIÓN (HEADER)
-         ========================================== -->
-    <header class="navbar">
-        <div class="logo">NICOL<span>.DEV</span></div>
-        <nav class="nav-links">
-            <a href="#videojuegos">Videojuegos</a>
-            <a href="#ar-vr">AR / VR</a>
-            <a href="#modelado-3d">3D</a>
-            <a href="#animacion">Animación</a>
-            <a href="#categorias">Explorar todo</a>
-            <a href="#contacto" class="btn-contacto">Contacto</a>
-        </nav>
-    </header>
 
-    <!-- ==========================================
-         SECCIÓN: HERO (PRESENTACIÓN PRINCIPAL)
-         Enfocada en tu postulación a desarrollo de videojuegos
-         ========================================== -->
-    <section class="hero">
-        <span class="badge">Disponible para oportunidades en Game Dev · 2026</span>
-        <h1>Creando mundos interactivos, <span>videojuegos</span> y experiencias inmersivas.</h1>
-        <p>Portafolio multidisciplinario de Ingeniería Multimedia. Especializada en Unity, mecánicas interactivas, 3D y realidad extendida.</p>
-        <div class="hero-buttons">
-            <a href="#videojuegos" class="btn-primary">Ver proyectos de videojuegos</a>
-            <a href="#categorias" class="btn-secondary">Filtrar por disciplina</a>
-        </div>
-    </section>
 
-    <!-- ==========================================
-         SECCIÓN: FILTROS RÁPIDOS DE ÁMBITOS
-         Permite filtrar o saltar directo a cada color pastel
-         ========================================== -->
-    <section id="categorias" class="filter-bar">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="videojuegos">Videojuegos</button>
-        <button class="filter-btn" data-filter="ar-vr">AR y VR</button>
-        <button class="filter-btn" data-filter="modelado">Modelado 3D</button>
-        <button class="filter-btn" data-filter="animacion">Animación 2D/3D</button>
-        <button class="filter-btn" data-filter="audio">Audio</button>
-        <button class="filter-btn" data-filter="diseno">Diseño</button>
-        <button class="filter-btn" data-filter="web">Web</button>
-        <button class="filter-btn" data-filter="java">Java</button>
-        <button class="filter-btn" data-filter="cortos">Cortometrajes</button>
-    </section>
+<!-- ==========================================
 
-    <main class="portfolio-container">
+SECCIÓN: BARRA DE NAVEGACIÓN (HEADER)
 
-        <!-- ==========================================
-1. DESARROLLO DE VIDEOJUEGOS (Prioridad #1)
-             Color pastel: Lavanda / Morado suave
-             ========================================== -->
-        <section id="videojuegos" class="category-section theme-videojuegos" data-category="videojuegos">
-            <div class="section-header">
-                <span class="section-tag">01 · Core</span>
-                <h2>Desarrollo de Videojuegos</h2>
-                <p>Mecánicas en Unity, sistemas de inventario, multijugador y narrativa interactiva.</p>
-            </div>
-            <div class="projects-grid">
-                <article class="card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #E2D9F3 0%, #D5C6F0 100%);">
-                        <img src="./LogoVideojuego.png" alt="Logo del Videojuego" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                    </div>
-                    <div class="card-info">
-                        <h3>Simulador de Limpieza y Reciclaje 3D</h3>
-                        <p>Unity 6 · Inventario hotbar, audio espacial y mecánicas de sostenibilidad ambiental.</p>
-                        <div class="card-links">
-                            <a href="https://github.com/HoshikoKasoki/Subrecicle/tree/Beta" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
-                            <a href="https://youtu.be/J4Bm2moNZmU" target="_blank" rel="noopener noreferrer">Video / Demo</a>
-                        </div>
-                    </div>
-                </article>
-                <article class="card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #E2D9F3 0%, #CBB7EE 100%);">
-                      <img src="tanque.gif" alt="Captura Multijugador" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                    </div>
-                    <div class="card-info">
-                        <h3>Combate de Tanques Multijugador</h3>
-                        <p>Unity · Photon PUN, respawn y menús de control.</p>
-                        <div class="card-links">
-                            <a href="https://github.com/nicoldorelyhurtadocortes-afk/ca-on" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
-                            <a href="https://youtu.be/AJOUcIn4H5Q" target="_blank" rel="noopener noreferrer">Video / Demo</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-  
-      <!-- ==========================================
+========================================== -->
+
+<header class="navbar">
+
+<div class="logo">NICOL<span>.DEV</span></div>
+
+<nav class="nav-links">
+
+<a href="#videojuegos">Videojuegos</a>
+
+<a href="#ar-vr">AR / VR</a>
+
+<a href="#modelado-3d">3D</a>
+
+<a href="#animacion">Animación</a>
+
+<a href="#categorias">Explorar todo</a>
+
+<a href="#contacto" class="btn-contacto">Contacto</a>
+
+</nav>
+
+</header>
+
+
+
+<!-- ==========================================
+
+SECCIÓN: HERO (PRESENTACIÓN PRINCIPAL)
+
+Enfocada en tu postulación a desarrollo de videojuegos
+
+========================================== -->
+
+<section class="hero">
+
+<span class="badge">Disponible para oportunidades en Game Dev · 2026</span>
+
+<h1>Creando mundos interactivos, <span>videojuegos</span> y experiencias inmersivas.</h1>
+
+<p>Portafolio multidisciplinario de Ingeniería Multimedia. Especializada en Unity, mecánicas interactivas, 3D y realidad extendida.</p>
+
+<div class="hero-buttons">
+
+<a href="#videojuegos" class="btn-primary">Ver proyectos de videojuegos</a>
+
+<a href="#categorias" class="btn-secondary">Filtrar por disciplina</a>
+
+</div>
+
+</section>
+
+
+
+<!-- ==========================================
+
+SECCIÓN: FILTROS RÁPIDOS DE ÁMBITOS
+
+Permite filtrar o saltar directo a cada color pastel
+
+========================================== -->
+
+<section id="categorias" class="filter-bar">
+
+<button class="filter-btn active" data-filter="all">Todos</button>
+
+<button class="filter-btn" data-filter="videojuegos">Videojuegos</button>
+
+<button class="filter-btn" data-filter="ar-vr">AR y VR</button>
+
+<button class="filter-btn" data-filter="modelado">Modelado 3D</button>
+
+<button class="filter-btn" data-filter="animacion">Animación 2D/3D</button>
+
+<button class="filter-btn" data-filter="audio">Audio</button>
+
+<button class="filter-btn" data-filter="diseno">Diseño</button>
+
+<button class="filter-btn" data-filter="web">Web</button>
+
+<button class="filter-btn" data-filter="java">Java</button>
+
+<button class="filter-btn" data-filter="cortos">Cortometrajes</button>
+
+</section>
+
+
+
+<main class="portfolio-container">
+
+
+
+<!-- ==========================================
+
+DESARROLLO DE VIDEOJUEGOS (Prioridad #1)
+Color pastel: Lavanda / Morado suave
+
+========================================== -->
+
+<section id="videojuegos" class="category-section theme-videojuegos" data-category="videojuegos">
+
+<div class="section-header">
+
+<span class="section-tag">01 · Core</span>
+
+<h2>Desarrollo de Videojuegos</h2>
+
+<p>Mecánicas en Unity, sistemas de inventario, multijugador y narrativa interactiva.</p>
+
+</div>
+
+<div class="projects-grid">
+
+<article class="card">
+
+<div class="card-img" style="background: linear-gradient(135deg, #E2D9F3 0%, #D5C6F0 100%);">
+
+<img src="./LogoVideojuego.png" alt="Logo del Videojuego" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+
+</div>
+
+<div class="card-info">
+
+<h3>Simulador de Limpieza y Reciclaje 3D</h3>
+
+<p>Unity 6 · Inventario hotbar, audio espacial y mecánicas de sostenibilidad ambiental.</p>
+
+<div class="card-links">
+
+<a href="https://github.com/HoshikoKasoki/Subrecicle/tree/Beta" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+
+<a href="https://youtu.be/J4Bm2moNZmU" target="_blank" rel="noopener noreferrer">Video / Demo</a>
+
+</div>
+
+</div>
+
+</article>
+
+<article class="card">
+
+<div class="card-img" style="background: linear-gradient(135deg, #E2D9F3 0%, #CBB7EE 100%);">
+
+<img src="tanque.gif" alt="Captura Multijugador" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+
+</div>
+
+<div class="card-info">
+
+<h3>Combate de Tanques Multijugador</h3>
+
+<p>Unity · Photon PUN, respawn y menús de control.</p>
+
+<div class="card-links">
+
+<a href="https://github.com/nicoldorelyhurtadocortes-afk/ca-on" target="_blank" rel="noopener noreferrer">Ver en GitHub →</a>
+
+<a href="https://youtu.be/AJOUcIn4H5Q" target="_blank" rel="noopener noreferrer">Video / Demo</a>
+
+</div>
+
+</div>
+
+</article>
+
+</div>
+
+</section>
+
+
+<!-- ==========================================
+
 2. REALIDAD AUMENTADA Y VIRTUAL
-             Color pastel: Cian / Turquesa suave
-             ========================================== -->
-        <section id="ar-vr" class="category-section theme-arvr" data-category="ar-vr">
-            <div class="section-header">
-                <span class="section-tag">02 · XR</span>
-                <h2>Realidad Aumentada y Virtual</h2>
-                <p>Experiencias inmersivas y educativas con Vuforia, Auto Hand y Spatial.</p>
-            </div>
-            <div class="projects-grid">
-                <article class="card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #D4F1F4 0%, #B8E7EC 100%);">
-                        <img src="realidadVirtual.PNG" alt="Captura Multijugador" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                    </div>
-                    <div class="card-info">
-                        <h3>Gemelo Digital de Aula en VR</h3>
-                        <p>Unity · Interacción física con Auto Hand, objetos rompibles y UI en pantalla.</p>
-                    <div class="card-links">
-                        <a href="https://youtu.be/QizeVD-5v9g" target="_blank" rel="noopener noreferrer">Video / Demo</a>
-                    </div>
-                </article>
-                <article class="card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #D4F1F4 0%, #A9E0E6 100%);">
-                        <img src="armacell.png" alt="Captura Multijugador" style="width: 80%; height: 100%; object-fit: cover; display: block;">
-                    </div>
-                    <div class="card-info">
-                        <h3>Célula Procariota en AR</h3>
-                        <p>Unity + Vuforia · Rompecabezas interactivo drag-and-drop bilingüe (ES/EN).</p>
-                     <div class="card-links">
-                        <a href="https://www.youtube.com/watch?v=wV1yg0HP5R4" target="_blank" rel="noopener noreferrer">Video / Demo</a>
-                    </div>
-                </article>
-                <!-- Tercer proyecto: Spatial (imagen vertical 1080x1440) -->
-                <article class="card">
-                    <div class="card-img card-img-vertical" style="background: linear-gradient(135deg, #D4F1F4 0%, #9AD8E0 100%);">
-                        <!-- Miniatura dentro de la tarjeta -->
-                        <img src="rescue.png" alt="Experiencia en Spatial">
-                    </div>
-                    <div class="card-info">
-                        <h3>Experiencia Interactiva en Spatial</h3>
-                        <p>Spatial · Espacio virtual en 3D.</p>
-                        <div class="card-links">
-                            <!-- Abre el modal con la imagen -->
-                            <a href="#" onclick="abrirModalImagen('videojuegoSpatial.png', 'Experiencia Interactiva en Spatial'); return false;">Ver imagen →</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
 
-        <!-- ==========================================
+Color pastel: Cian / Turquesa suave
+
+========================================== -->
+
+<section id="ar-vr" class="category-section theme-arvr" data-category="ar-vr">
+
+<div class="section-header">
+
+<span class="section-tag">02 · XR</span>
+
+<h2>Realidad Aumentada y Virtual</h2>
+
+<p>Experiencias inmersivas y educativas con Vuforia, Auto Hand y Spatial.</p>
+
+</div>
+
+<div class="projects-grid">
+
+<article class="card">
+
+<div class="card-img" style="background: linear-gradient(135deg, #D4F1F4 0%, #B8E7EC 100%);">
+
+<img src="realidadVirtual.PNG" alt="Captura Multijugador" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+
+</div>
+
+<div class="card-info">
+
+<h3>Gemelo Digital de Aula en VR</h3>
+
+<p>Unity · Interacción física con Auto Hand, objetos rompibles y UI en pantalla.</p>
+
+<div class="card-links">
+
+<a href="https://youtu.be/QizeVD-5v9g" target="_blank" rel="noopener noreferrer">Video / Demo</a>
+
+</div>
+
+</article>
+
+<article class="card">
+
+<div class="card-img" style="background: linear-gradient(135deg, #D4F1F4 0%, #A9E0E6 100%);">
+
+<img src="armacell.png" alt="Captura Multijugador" style="width: 80%; height: 100%; object-fit: cover; display: block;">
+
+</div>
+
+<div class="card-info">
+
+<h3>Célula Procariota en AR</h3>
+
+<p>Unity + Vuforia · Rompecabezas interactivo drag-and-drop bilingüe (ES/EN).</p>
+
+<div class="card-links">
+
+<a href="https://www.youtube.com/watch?v=wV1yg0HP5R4" target="_blank" rel="noopener noreferrer">Video / Demo</a>
+
+</div>
+
+</article>
+
+<!-- Tercer proyecto: Spatial (imagen vertical 1080x1440) -->
+
+<article class="card">
+
+<div class="card-img card-img-vertical" style="background: linear-gradient(135deg, #D4F1F4 0%, #9AD8E0 100%);">
+
+<!-- Miniatura dentro de la tarjeta -->
+
+<img src="rescue.png" alt="Experiencia en Spatial">
+
+</div>
+
+<div class="card-info">
+
+<h3>Experiencia Interactiva en Spatial</h3>
+
+<p>Spatial · Espacio virtual en 3D.</p>
+
+<div class="card-links">
+
+<!-- Abre el modal con la imagen -->
+
+<a href="#" onclick="abrirModalImagen('videojuegoSpatial.png', 'Experiencia Interactiva en Spatial'); return false;">Ver imagen →</a>
+
+</div>
+
+</div>
+
+</article>
+
+</div>
+
+</section>
+
+
+
+<!-- ==========================================
+
 3. MODELADO 3D
-             Color pastel: Durazno / Melocotón suave
-             ========================================== -->
-        <section id="modelado-3d" class="category-section theme-modelado" data-category="modelado">
-            <div class="section-header">
-                <span class="section-tag">03 · Assets</span>
-                <h2>Modelado 3D</h2>
-                <p>Modelado de personajes y texturizado.</p>
-            </div>
-            <div class="projects-grid">
-                <article class="card">
-                    <div class="card-img" style="height: 600px; background: linear-gradient(135deg, #FFE5D4 0%, #FFD2B5 100%);">
-                        <img src="Modelado3D.png" alt="Captura Multijugador" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                    </div>
-                    <div class="card-info">
-                        <h3>Creación de personajes modelados en 3D</h3>
-                        <p>Autodesk Maya 2026 & Substance · Optimizados para motores en tiempo real.</p>
-                        <div class="card-links">
-                        <a href="https://sketchfab.com/nicoldorelyhurtadocortes" target="_blank" rel="noopener noreferrer">Ver en Sketchfab.</a>
-                    </div>
-                </article>
-            </div>
-        </section>
 
-        <!-- ==========================================
+Color pastel: Durazno / Melocotón suave
+
+========================================== -->
+
+<section id="modelado-3d" class="category-section theme-modelado" data-category="modelado">
+
+<div class="section-header">
+
+<span class="section-tag">03 · Assets</span>
+
+<h2>Modelado 3D</h2>
+
+<p>Modelado de personajes y texturizado.</p>
+
+</div>
+
+<div class="projects-grid">
+
+<article class="card">
+
+<div class="card-img" style="height: 600px; background: linear-gradient(135deg, #FFE5D4 0%, #FFD2B5 100%);">
+
+<img src="Modelado3D.png" alt="Captura Multijugador" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+
+</div>
+
+<div class="card-info">
+
+<h3>Creación de personajes modelados en 3D</h3>
+
+<p>Autodesk Maya 2026 & Substance · Optimizados para motores en tiempo real.</p>
+
+<div class="card-links">
+
+<a href="https://sketchfab.com/nicoldorelyhurtadocortes" target="_blank" rel="noopener noreferrer">Ver en Sketchfab.</a>
+
+</div>
+
+</article>
+
+</div>
+
+</section>
+
+
+
+<!-- ==========================================
+
 4. ANIMACIÓN 3D
-             Color pastel: Rosa pastel
-             ========================================== -->
-        <section id="animacion" class="category-section theme-animacion" data-category="animacion">
-            <div class="section-header">
-                <span class="section-tag">04 · Motion</span>
-                <h2>Animación 3D</h2>
-                <p>Ciclos de animación, rigs, proyección mapping y visuales dinámicos.</p>
-            </div>
 
-                <!-- Cuadro 2: Animación 3D -->
-                <article class="card">
-                    <div class="card-img" style="height: 250px; background: linear-gradient(135deg, #FAD2E1 0%, #F5B8D0 100%);">
-                        <!-- Reemplaza por tu GIF/video: <img src="mapping-3d.gif" alt="Animación 3D y Mapping"> -->
-                         <img src="SODAPOP.png" alt="Captura Multijugador" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-                    </div>
-                    <div class="card-info">
-                        <h3>Animación 3D</h3>
-                        <p>Rigs, iluminación de escenario 3D, animación personaje.</p>
-                        <div class="card-links">
-                        <a href="https://vimeo.com/1129077994?share=copy&fl=sv&fe=ci" target="_blank" rel="noopener noreferrer">Video / Demo</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-        <!-- ==========================================
+Color pastel: Rosa pastel
+
+========================================== -->
+
+<section id="animacion" class="category-section theme-animacion" data-category="animacion">
+
+<div class="section-header">
+
+<span class="section-tag">04 · Motion</span>
+
+<h2>Animación 3D</h2>
+
+<p>Ciclos de animación, rigs, proyección mapping y visuales dinámicos.</p>
+
+</div>
+
+
+
+<!-- Cuadro 2: Animación 3D -->
+
+<article class="card">
+
+<div class="card-img" style="height: 250px; background: linear-gradient(135deg, #FAD2E1 0%, #F5B8D0 100%);">
+
+<!-- Reemplaza por tu GIF/video: <img src="mapping-3d.gif" alt="Animación 3D y Mapping"> -->
+
+<img src="SODAPOP.png" alt="Captura Multijugador" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+
+</div>
+
+<div class="card-info">
+
+<h3>Animación 3D</h3>
+
+<p>Rigs, iluminación de escenario 3D, animación personaje.</p>
+
+<div class="card-links">
+
+<a href="https://vimeo.com/1129077994?share=copy&fl=sv&fe=ci" target="_blank" rel="noopener noreferrer">Video / Demo</a>
+
+</div>
+
+</div>
+
+</article>
+
+</div>
+
+</section>
+
+<!-- ==========================================
+
 6. DISEÑO
-             Color pastel: Amarillo crema
-             ========================================== -->
-        <section id="diseno" class="category-section theme-diseno" data-category="diseno">
-            <div class="section-header">
-                <span class="section-tag">06 · Visual</span>
-                <h2>Diseño</h2>
-                <p>UI/UX para videojuegos, ilustración digital y composición visual.</p>
-            </div>
-            <div class="projects-grid">
-                <article class="card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #FFF3B0 0%, #FFE885 100%);">
-                        <span class="placeholder-icon">🎨</span>
-                        <span>[Mockup UI / Ilustración]</span>
-                    </div>
-                    <div class="card-info">
-                        <h3>Interfaces, Iconografía e Ilustración</h3>
-                        <p>Photoshop, Illustrator & ibis Paint · Diseño visual orientado a jugador.</p>
-                        <div class="card-links"><a href="#" onclick="return false;">Ver galería →</a></div>
-                    </div>
-                </article>
-            </div>
-        </section>
 
-        <!-- ==========================================
+Color pastel: Amarillo crema
+
+========================================== -->
+
+<section id="diseno" class="category-section theme-diseno" data-category="diseno">
+
+<div class="section-header">
+
+<span class="section-tag">06 · Visual</span>
+
+<h2>Diseño</h2>
+
+<p>UI/UX para videojuegos, ilustración digital y composición visual.</p>
+
+</div>
+
+<div class="projects-grid">
+
+<article class="card">
+
+<div class="card-img" style="background: linear-gradient(135deg, #FFF3B0 0%, #FFE885 100%);">
+
+<span class="placeholder-icon">🎨</span>
+
+<span>[Mockup UI / Ilustración]</span>
+
+</div>
+
+<div class="card-info">
+
+<h3>Interfaces, Iconografía e Ilustración</h3>
+
+<p>Photoshop, Illustrator & ibis Paint · Diseño visual orientado a jugador.</p>
+
+<div class="card-links"><a href="#" onclick="return false;">Ver galería →</a></div>
+
+</div>
+
+</article>
+
+</div>
+
+</section>
+
+
+
+<!-- ==========================================
+
 8. PROGRAMACIÓN EN JAVA
-             Color pastel: Terracota / Coral pastel
-             ========================================== -->
-        <section id="java" class="category-section theme-java" data-category="java">
-            <div class="section-header">
-                <span class="section-tag">08 · Code</span>
-                <h2>Programación en Java</h2>
-                <p>Lógica de programación, POO, estructuras de datos y aplicaciones.</p>
-            </div>
-            <div class="projects-grid">
-                <article class="card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #FFD6CC 0%, #FFC0B2 100%);">
-                        <span class="placeholder-icon">☕</span>
-                        <span>[Captura de Código / App]</span>
-                    </div>
-                    <div class="card-info">
-                        <h3>Aplicaciones y Algoritmos en Java</h3>
-                        <p>Proyectos académicos de arquitectura limpia y programación orientada a objetos.</p>
-                        <div class="card-links"><a href="#" onclick="return false;">Ver repositorio →</a></div>
-                    </div>
-                </article>
-            </div>
-        </section>
 
-        <!-- ==========================================
-10. UNREAL ENGINE
-             Color pastel: Índigo / Violeta suave
-             ========================================== -->
-        <section id="unreal" class="category-section" data-category="unreal" style="background: #EEF0FF;">
-            <div class="section-header">
-                <span class="section-tag" style="color: #4F46E5;">10 · Unreal</span>
-                <h2>Unreal Engine</h2>
-                <p>Recorridos virtuales, ArchViz con IA y visualización en tiempo real.</p>
-            </div>
-            <div class="projects-grid">
-               <!-- Tarjeta 1: Proyecto en Unreal Engine -->
-                <article class="card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #E6E8FF 0%, #D4D8FF 100%);">
-                        <!-- Reemplaza por tu render/video: <img src="unreal-proyecto.jpg" alt="Proyecto en Unreal Engine"> -->
-                        <span class="placeholder-icon">🎮</span>
-                        <span>[Render / Video Unreal Engine]</span>
-                    </div>
-                    <div class="card-info">
-                        <h3>Proyecto en Unreal Engine</h3>
-                        <p>Aprobado · Curso Next - Gen Archviz: IA y Recorridos Virtuales (2026).</p>
-                        <div class="card-links">
-                            <a href="#" onclick="return false;">Ver demo →</a>
-                        </div>
-                    </div>
-                </article>
-                <!-- Tarjeta 2: Proyecto en Twinmotion -->
-                <article class="card">
-                    <div class="card-img" style="background: linear-gradient(135deg, #E6E8FF 0%, #C8CEFF 100%);">
-                        <!-- Reemplaza por tu render/video: <img src="twinmotion-proyecto.jpg" alt="Proyecto en Twinmotion"> -->
-                        <span class="placeholder-icon">🏛️</span>
-                        <span>[Render / Recorrido Twinmotion]</span>
-                    </div>
-                    <div class="card-info">
-                        <h3>Proyecto en Twinmotion</h3>
-                        <p>Aprobado · Visualización arquitectónica en tiempo real e iluminación.</p>
-                        <div class="card-links">
-                            <a href="#" onclick="return false;">Ver demo →</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
+Color pastel: Terracota / Coral pastel
 
-    
+========================================== -->
 
-    </main>
+<section id="java" class="category-section theme-java" data-category="java">
 
-    <!-- ==========================================
-         SECCIÓN: CONTACTO Y FOOTER
-         ========================================== -->
-    <footer id="contacto" class="footer">
-        <h2>¿Creamos algo increíble juntos?</h2>
-        <p>Abierta a oportunidades junior en desarrollo de videojuegos, QA y multimedia.</p>
-        <div class="social-links">
-            <a href="mailto:tu-correo@ejemplo.com">Email</a>
-            <a href="https://github.com/tu-usuario" target="_blank">GitHub</a>
-            <a href="https://linkedin.com/in/tu-usuario" target="_blank">LinkedIn</a>
-            <a href="https://behance.net/tu-usuario" target="_blank">Behance</a>
-        </div>
-        <p class="copyright">© 2026 Portafolio Personal. Hecho con HTML, CSS y JS.</p>
-    </footer>
+<div class="section-header">
 
-    <script>
-        // ==========================================
-        // SECCIÓN: FILTRADO DINÁMICO DE CATEGORÍAS
-        // ==========================================
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        const sections = document.querySelectorAll('.category-section');
+<span class="section-tag">08 · Code</span>
 
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                // Quita la clase 'active' de todos los botones y la agrega al pulsado
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                button.classList.add('active');
+<h2>Programación en Java</h2>
 
-                const selectedCategory = button.getAttribute('data-filter');
+<p>Lógica de programación, POO, estructuras de datos y aplicaciones.</p>
 
-                // Muestra u oculta las secciones según el filtro elegido
-                sections.forEach(section => {
-                    const sectionCategory = section.getAttribute('data-category');
+</div>
 
-                    if (selectedCategory === 'all' || selectedCategory === sectionCategory) {
-                        section.style.display = 'block';
-                    } else {
-                        section.style.display = 'none';
-                    }
-                });
-            });
-        });
-    </script>
-    
-    <script src="script.js"></script>
+<div class="projects-grid">
+
+<article class="card">
+
+<div class="card-img" style="background: linear-gradient(135deg, #FFD6CC 0%, #FFC0B2 100%);">
+
+<span class="placeholder-icon">☕</span>
+
+<span>[Captura de Código / App]</span>
+
+</div>
+
+<div class="card-info">
+
+<h3>Aplicaciones y Algoritmos en Java</h3>
+
+<p>Proyectos académicos de arquitectura limpia y programación orientada a objetos.</p>
+
+<div class="card-links"><a href="#" onclick="return false;">Ver repositorio →</a></div>
+
+</div>
+
+</article>
+
+</div>
+
+</section>
+
+
+
+
+
+
+</main>
+
+
+
+<!-- ==========================================
+
+SECCIÓN: CONTACTO Y FOOTER
+
+========================================== -->
+
+<footer id="contacto" class="footer">
+
+<h2>¿Creamos algo increíble juntos?</h2>
+
+<p>Abierta a oportunidades junior en desarrollo de videojuegos, QA y multimedia.</p>
+
+<div class="social-links">
+
+<a href="mailto:tu-correo@ejemplo.com">Email</a>
+
+<a href="https://github.com/tu-usuario" target="_blank">GitHub</a>
+
+<a href="https://linkedin.com/in/tu-usuario" target="_blank">LinkedIn</a>
+
+<a href="https://behance.net/tu-usuario" target="_blank">Behance</a>
+
+</div>
+
+<p class="copyright">© 2026 Portafolio Personal. Hecho con HTML, CSS y JS.</p>
+
+</footer>
+
+
+
+<script>
+
+// ==========================================
+
+// SECCIÓN: FILTRADO DINÁMICO DE CATEGORÍAS
+
+// ==========================================
+
+const filterButtons = document.querySelectorAll('.filter-btn');
+
+const sections = document.querySelectorAll('.category-section');
+
+
+
+filterButtons.forEach(button => {
+
+button.addEventListener('click', () => {
+
+// Quita la clase 'active' de todos los botones y la agrega al pulsado
+
+filterButtons.forEach(btn => btn.classList.remove('active'));
+
+button.classList.add('active');
+
+
+
+const selectedCategory = button.getAttribute('data-filter');
+
+
+
+// Muestra u oculta las secciones según el filtro elegido
+
+sections.forEach(section => {
+
+const sectionCategory = section.getAttribute('data-category');
+
+
+
+if (selectedCategory === 'all' || selectedCategory === sectionCategory) {
+
+section.style.display = 'block';
+
+} else {
+
+section.style.display = 'none';
+
+}
+
+});
+
+});
+
+});
+
+</script>
+
+
+<script src="script.js"></script>
+
 </body>
-</html>
+
+</html> 
