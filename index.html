@@ -337,14 +337,6 @@
             object-fit: cover;
         }
 
-        /* Imagen vertical (1080x1440) completa sin recortar en la tarjeta */
-        .card-img.card-img-vertical img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            padding: 8px;
-        }
-
         .card-info {
             padding: 1.5rem;
         }
@@ -374,74 +366,6 @@
 
         .card-links a:hover {
             text-decoration: underline;
-        }
-
-        /* ==========================================
-           MODAL PARA VER IMAGEN COMPLETA
-           ========================================== */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: rgba(24, 24, 27, 0.86);
-            backdrop-filter: blur(6px);
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem;
-        }
-
-        .modal-overlay.activo {
-            display: flex;
-        }
-
-        .modal-contenido {
-            position: relative;
-            background: #FFFFFF;
-            padding: 1rem;
-            border-radius: 20px;
-            max-width: 92vw;
-            max-height: 92vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-        }
-
-        .modal-contenido img {
-            width: auto;
-            height: auto;
-            max-width: 85vw;
-            max-height: 78vh;
-            object-fit: contain;
-            border-radius: 12px;
-        }
-
-        .modal-caption {
-            margin-top: 0.75rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            font-size: 0.95rem;
-        }
-
-        .modal-cerrar {
-            position: absolute;
-            top: -12px;
-            right: -12px;
-            width: 36px;
-            height: 36px;
-            border: none;
-            border-radius: 50%;
-            background: #18181B;
-            color: #FFFFFF;
-            font-size: 1.35rem;
-            line-height: 1;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-        }
-
-        .modal-cerrar:hover {
-            background: var(--accent-arvr);
         }
 
         /* ==========================================
@@ -503,6 +427,9 @@
 </head>
 <body>
 
+    <!-- ==========================================
+         SECCIÓN: BARRA DE NAVEGACIÓN (HEADER)
+         ========================================== -->
     <header class="navbar">
         <div class="logo">NICOL<span>.DEV</span></div>
         <nav class="nav-links">
@@ -515,6 +442,10 @@
         </nav>
     </header>
 
+    <!-- ==========================================
+         SECCIÓN: HERO (PRESENTACIÓN PRINCIPAL)
+         Enfocada en tu postulación a desarrollo de videojuegos
+         ========================================== -->
     <section class="hero">
         <span class="badge">Disponible para oportunidades en Game Dev · 2026</span>
         <h1>Creando mundos interactivos, <span>videojuegos</span> y experiencias inmersivas.</h1>
@@ -525,6 +456,10 @@
         </div>
     </section>
 
+    <!-- ==========================================
+         SECCIÓN: FILTROS RÁPIDOS DE ÁMBITOS
+         Permite filtrar o saltar directo a cada color pastel
+         ========================================== -->
     <section id="categorias" class="filter-bar">
         <button class="filter-btn active" data-filter="all">Todos</button>
         <button class="filter-btn" data-filter="videojuegos">Videojuegos</button>
@@ -540,6 +475,10 @@
 
     <main class="portfolio-container">
 
+        <!-- ==========================================
+             1. DESARROLLO DE VIDEOJUEGOS (Prioridad #1)
+             Color pastel: Lavanda / Morado suave
+             ========================================== -->
         <section id="videojuegos" class="category-section theme-videojuegos" data-category="videojuegos">
             <div class="section-header">
                 <span class="section-tag">01 · Core</span>
@@ -549,7 +488,7 @@
             <div class="projects-grid">
                 <article class="card">
                     <div class="card-img" style="background: linear-gradient(135deg, #E2D9F3 0%, #D5C6F0 100%);">
-                        <img src="./LogoVideojuego.png" alt="Logo del Videojuego">
+                        <img src="./LogoVideojuego.png" alt="Logo del Videojuego" style="width: 100%; height: 100%; object-fit: cover; display: block;">
                     </div>
                     <div class="card-info">
                         <h3>Simulador de Limpieza y Reciclaje 3D</h3>
@@ -562,7 +501,7 @@
                 </article>
                 <article class="card">
                     <div class="card-img" style="background: linear-gradient(135deg, #E2D9F3 0%, #CBB7EE 100%);">
-                        <img src="tanque.gif" alt="Captura Multijugador">
+                      <img src="tanque.gif" alt="Captura Multijugador" style="width: 100%; height: 100%; object-fit: cover; display: block;">
                     </div>
                     <div class="card-info">
                         <h3>Combate de Tanques Multijugador</h3>
@@ -576,6 +515,10 @@
             </div>
         </section>
 
+      <!-- ==========================================
+             2. REALIDAD AUMENTADA Y VIRTUAL
+             Color pastel: Cian / Turquesa suave
+             ========================================== -->
         <section id="ar-vr" class="category-section theme-arvr" data-category="ar-vr">
             <div class="section-header">
                 <span class="section-tag">02 · XR</span>
@@ -608,12 +551,14 @@
                 <!-- Tercer proyecto: Spatial (imagen vertical 1080x1440) -->
                 <article class="card">
                     <div class="card-img card-img-vertical" style="background: linear-gradient(135deg, #D4F1F4 0%, #9AD8E0 100%);">
+                        <!-- Miniatura dentro de la tarjeta -->
                         <img src="videojuegoSpatial.png" alt="Experiencia en Spatial">
                     </div>
                     <div class="card-info">
                         <h3>Experiencia Interactiva en Spatial</h3>
                         <p>Spatial · Espacio virtual en 3D (formato vertical 1080×1440).</p>
                         <div class="card-links">
+                            <!-- Abre el modal con la imagen -->
                             <a href="#" onclick="abrirModalImagen('videojuegoSpatial.png', 'Experiencia Interactiva en Spatial'); return false;">Ver imagen →</a>
                         </div>
                     </div>
@@ -621,6 +566,10 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             3. MODELADO 3D
+             Color pastel: Durazno / Melocotón suave
+             ========================================== -->
         <section id="modelado-3d" class="category-section theme-modelado" data-category="modelado">
             <div class="section-header">
                 <span class="section-tag">03 · Assets</span>
@@ -642,6 +591,10 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             4. ANIMACIÓN 2D Y 3D
+             Color pastel: Rosa pastel
+             ========================================== -->
         <section id="animacion" class="category-section theme-animacion" data-category="animacion">
             <div class="section-header">
                 <span class="section-tag">04 · Motion</span>
@@ -663,6 +616,10 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             5. EDICIÓN Y SINCRONIZACIÓN DE AUDIO
+             Color pastel: Menta / Verde agua
+             ========================================== -->
         <section id="audio" class="category-section theme-audio" data-category="audio">
             <div class="section-header">
                 <span class="section-tag">05 · Sound</span>
@@ -684,6 +641,10 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             6. DISEÑO
+             Color pastel: Amarillo crema
+             ========================================== -->
         <section id="diseno" class="category-section theme-diseno" data-category="diseno">
             <div class="section-header">
                 <span class="section-tag">06 · Visual</span>
@@ -705,6 +666,10 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             7. DESARROLLO WEB
+             Color pastel: Azul cielo suave
+             ========================================== -->
         <section id="web" class="category-section theme-web" data-category="web">
             <div class="section-header">
                 <span class="section-tag">07 · Web</span>
@@ -726,6 +691,10 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             8. PROGRAMACIÓN EN JAVA
+             Color pastel: Terracota / Coral pastel
+             ========================================== -->
         <section id="java" class="category-section theme-java" data-category="java">
             <div class="section-header">
                 <span class="section-tag">08 · Code</span>
@@ -747,6 +716,10 @@
             </div>
         </section>
 
+        <!-- ==========================================
+             9. CORTOMETRAJES
+             Color pastel: Gris lila / Neutro suave
+             ========================================== -->
         <section id="cortos" class="category-section theme-cortos" data-category="cortos">
             <div class="section-header">
                 <span class="section-tag">09 · Film</span>
@@ -770,6 +743,9 @@
 
     </main>
 
+    <!-- ==========================================
+         SECCIÓN: CONTACTO Y FOOTER
+         ========================================== -->
     <footer id="contacto" class="footer">
         <h2>¿Creamos algo increíble juntos?</h2>
         <p>Abierta a oportunidades junior en desarrollo de videojuegos, QA y multimedia.</p>
@@ -782,37 +758,35 @@
         <p class="copyright">© 2026 Portafolio Personal. Hecho con HTML, CSS y JS.</p>
     </footer>
 
-    <!-- Modal para visualizar la imagen completa dentro de la página -->
-    <div id="imagenModal" class="modal-overlay" onclick="cerrarModalImagen(event)">
-        <div class="modal-contenido">
-            <button class="modal-cerrar" type="button" onclick="cerrarModalImagen()">&times;</button>
-            <img id="modalImg" src="" alt="Vista previa del proyecto">
-            <p id="modalCaption" class="modal-caption"></p>
-        </div>
-    </div>
-
     <script>
-        // Filtrado dinámico de categorías
+        // ==========================================
+        // SECCIÓN: FILTRADO DINÁMICO DE CATEGORÍAS
+        // ==========================================
         const filterButtons = document.querySelectorAll('.filter-btn');
         const sections = document.querySelectorAll('.category-section');
 
         filterButtons.forEach(button => {
             button.addEventListener('click', () => {
+                // Quita la clase 'active' de todos los botones y la agrega al pulsado
                 filterButtons.forEach(btn => btn.classList.remove('active'));
                 button.classList.add('active');
 
                 const selectedCategory = button.getAttribute('data-filter');
 
+                // Muestra u oculta las secciones según el filtro elegido
                 sections.forEach(section => {
                     const sectionCategory = section.getAttribute('data-category');
-                    section.style.display = (selectedCategory === 'all' || selectedCategory === sectionCategory)
-                        ? 'block'
-                        : 'none';
+
+                    if (selectedCategory === 'all' || selectedCategory === sectionCategory) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
                 });
             });
         });
     </script>
-
+    
     <script src="script.js"></script>
 </body>
 </html>
